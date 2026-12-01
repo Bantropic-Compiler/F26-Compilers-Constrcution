@@ -1,0 +1,696 @@
+Program
+  declarations:
+    TypeDeclaration
+      name: "Matrix"
+      type:
+        ArrayTypeNode
+          elementType:
+            ArrayTypeNode
+              elementType:
+                PrimitiveTypeNode
+                  kind: INTEGER
+              sizeExpr:
+                IntegerLiteral
+                  value: 3
+          sizeExpr:
+            IntegerLiteral
+              value: 3
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer: null
+              name: "m"
+              type:
+                TypeReferenceNode
+                  name: "Matrix"
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors:
+                            IndexAccess
+                              index:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "i"
+                            IndexAccess
+                              index:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "i"
+                          base: "m"
+                      value:
+                        IntegerLiteral
+                          value: 1
+              loopVar: "i"
+              rangeEnd:
+                IntegerLiteral
+                  value: 3
+              rangeStart:
+                IntegerLiteral
+                  value: 1
+              reverse: false
+            ReturnStatement
+              value:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "m"
+      name: "identity"
+      parameters: []
+      returnType:
+        TypeReferenceNode
+          name: "Matrix"
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer: null
+              name: "c"
+              type:
+                TypeReferenceNode
+                  name: "Matrix"
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    ForStatement
+                      body:
+                        BlockNode
+                          items:
+                            VariableDeclaration
+                              initializer:
+                                IntegerLiteral
+                                  value: 0
+                              name: "sum"
+                              type: null
+                            ForStatement
+                              body:
+                                BlockNode
+                                  items:
+                                    AssignmentStatement
+                                      target:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "sum"
+                                      value:
+                                        BinaryExpression
+                                          left:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "sum"
+                                          op: PLUS
+                                          right:
+                                            BinaryExpression
+                                              left:
+                                                ModifiablePrimaryNode
+                                                  accessors:
+                                                    IndexAccess
+                                                      index:
+                                                        ModifiablePrimaryNode
+                                                          accessors: []
+                                                          base: "i"
+                                                    IndexAccess
+                                                      index:
+                                                        ModifiablePrimaryNode
+                                                          accessors: []
+                                                          base: "k"
+                                                  base: "a"
+                                              op: STAR
+                                              right:
+                                                ModifiablePrimaryNode
+                                                  accessors:
+                                                    IndexAccess
+                                                      index:
+                                                        ModifiablePrimaryNode
+                                                          accessors: []
+                                                          base: "k"
+                                                    IndexAccess
+                                                      index:
+                                                        ModifiablePrimaryNode
+                                                          accessors: []
+                                                          base: "j"
+                                                  base: "b"
+                              loopVar: "k"
+                              rangeEnd:
+                                IntegerLiteral
+                                  value: 3
+                              rangeStart:
+                                IntegerLiteral
+                                  value: 1
+                              reverse: false
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors:
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "i"
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "j"
+                                  base: "c"
+                              value:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "sum"
+                      loopVar: "j"
+                      rangeEnd:
+                        IntegerLiteral
+                          value: 3
+                      rangeStart:
+                        IntegerLiteral
+                          value: 1
+                      reverse: false
+              loopVar: "i"
+              rangeEnd:
+                IntegerLiteral
+                  value: 3
+              rangeStart:
+                IntegerLiteral
+                  value: 1
+              reverse: false
+            ReturnStatement
+              value:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "c"
+      name: "multiply"
+      parameters:
+        Parameter
+          name: "a"
+          type:
+            TypeReferenceNode
+              name: "Matrix"
+        Parameter
+          name: "b"
+          type:
+            TypeReferenceNode
+              name: "Matrix"
+      returnType:
+        TypeReferenceNode
+          name: "Matrix"
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            IfStatement
+              condition:
+                BinaryExpression
+                  left:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "n"
+                  op: EQ
+                  right:
+                    IntegerLiteral
+                      value: 0
+              elseBody: null
+              thenBody:
+                BlockNode
+                  items:
+                    ReturnStatement
+                      value:
+                        RoutineCallExpression
+                          args: []
+                          name: "identity"
+            VariableDeclaration
+              initializer:
+                RoutineCallExpression
+                  args:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "m"
+                    BinaryExpression
+                      left:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "n"
+                      op: SLASH
+                      right:
+                        IntegerLiteral
+                          value: 2
+                  name: "power"
+              name: "half"
+              type: null
+            VariableDeclaration
+              initializer:
+                RoutineCallExpression
+                  args:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "half"
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "half"
+                  name: "multiply"
+              name: "squared"
+              type: null
+            IfStatement
+              condition:
+                BinaryExpression
+                  left:
+                    BinaryExpression
+                      left:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "n"
+                      op: PERCENT
+                      right:
+                        IntegerLiteral
+                          value: 2
+                  op: EQ
+                  right:
+                    IntegerLiteral
+                      value: 1
+              elseBody: null
+              thenBody:
+                BlockNode
+                  items:
+                    ReturnStatement
+                      value:
+                        RoutineCallExpression
+                          args:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "squared"
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "m"
+                          name: "multiply"
+            ReturnStatement
+              value:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "squared"
+      name: "power"
+      parameters:
+        Parameter
+          name: "m"
+          type:
+            TypeReferenceNode
+              name: "Matrix"
+        Parameter
+          name: "n"
+          type:
+            PrimitiveTypeNode
+              kind: INTEGER
+      returnType:
+        TypeReferenceNode
+          name: "Matrix"
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer:
+                IntegerLiteral
+                  value: 0
+              name: "total"
+              type: null
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "total"
+                      value:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "total"
+                          op: PLUS
+                          right:
+                            ModifiablePrimaryNode
+                              accessors:
+                                IndexAccess
+                                  index:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "i"
+                                IndexAccess
+                                  index:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "i"
+                              base: "m"
+              loopVar: "i"
+              rangeEnd:
+                IntegerLiteral
+                  value: 3
+              rangeStart:
+                IntegerLiteral
+                  value: 1
+              reverse: false
+            ReturnStatement
+              value:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "total"
+      name: "trace"
+      parameters:
+        Parameter
+          name: "m"
+          type:
+            TypeReferenceNode
+              name: "Matrix"
+      returnType:
+        PrimitiveTypeNode
+          kind: INTEGER
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer: null
+              name: "a"
+              type:
+                TypeReferenceNode
+                  name: "Matrix"
+            VariableDeclaration
+              initializer: null
+              name: "b"
+              type:
+                TypeReferenceNode
+                  name: "Matrix"
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    ForStatement
+                      body:
+                        BlockNode
+                          items:
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors:
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "i"
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "j"
+                                  base: "a"
+                              value:
+                                BinaryExpression
+                                  left:
+                                    BinaryExpression
+                                      left:
+                                        BinaryExpression
+                                          left:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "i"
+                                          op: MINUS
+                                          right:
+                                            IntegerLiteral
+                                              value: 1
+                                      op: STAR
+                                      right:
+                                        IntegerLiteral
+                                          value: 3
+                                  op: PLUS
+                                  right:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "j"
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors:
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "i"
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "j"
+                                  base: "b"
+                              value:
+                                BinaryExpression
+                                  left:
+                                    BinaryExpression
+                                      left:
+                                        BinaryExpression
+                                          left:
+                                            IntegerLiteral
+                                              value: 3
+                                          op: MINUS
+                                          right:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "i"
+                                      op: STAR
+                                      right:
+                                        IntegerLiteral
+                                          value: 3
+                                  op: PLUS
+                                  right:
+                                    BinaryExpression
+                                      left:
+                                        IntegerLiteral
+                                          value: 4
+                                      op: MINUS
+                                      right:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "j"
+                      loopVar: "j"
+                      rangeEnd:
+                        IntegerLiteral
+                          value: 3
+                      rangeStart:
+                        IntegerLiteral
+                          value: 1
+                      reverse: false
+              loopVar: "i"
+              rangeEnd:
+                IntegerLiteral
+                  value: 3
+              rangeStart:
+                IntegerLiteral
+                  value: 1
+              reverse: false
+            VariableDeclaration
+              initializer:
+                RoutineCallExpression
+                  args:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "a"
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "b"
+                  name: "multiply"
+              name: "c"
+              type: null
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    PrintStatement
+                      args:
+                        ModifiablePrimaryNode
+                          accessors:
+                            IndexAccess
+                              index:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "i"
+                            IndexAccess
+                              index:
+                                IntegerLiteral
+                                  value: 1
+                          base: "c"
+                    PrintStatement
+                      args:
+                        ModifiablePrimaryNode
+                          accessors:
+                            IndexAccess
+                              index:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "i"
+                            IndexAccess
+                              index:
+                                IntegerLiteral
+                                  value: 2
+                          base: "c"
+                    PrintStatement
+                      args:
+                        ModifiablePrimaryNode
+                          accessors:
+                            IndexAccess
+                              index:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "i"
+                            IndexAccess
+                              index:
+                                IntegerLiteral
+                                  value: 3
+                          base: "c"
+              loopVar: "i"
+              rangeEnd:
+                IntegerLiteral
+                  value: 3
+              rangeStart:
+                IntegerLiteral
+                  value: 1
+              reverse: false
+            PrintStatement
+              args:
+                RoutineCallExpression
+                  args:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "c"
+                  name: "trace"
+      name: "showProduct"
+      parameters: []
+      returnType: null
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer: null
+              name: "step"
+              type:
+                TypeReferenceNode
+                  name: "Matrix"
+            AssignmentStatement
+              target:
+                ModifiablePrimaryNode
+                  accessors:
+                    IndexAccess
+                      index:
+                        IntegerLiteral
+                          value: 1
+                    IndexAccess
+                      index:
+                        IntegerLiteral
+                          value: 1
+                  base: "step"
+              value:
+                IntegerLiteral
+                  value: 1
+            AssignmentStatement
+              target:
+                ModifiablePrimaryNode
+                  accessors:
+                    IndexAccess
+                      index:
+                        IntegerLiteral
+                          value: 1
+                    IndexAccess
+                      index:
+                        IntegerLiteral
+                          value: 2
+                  base: "step"
+              value:
+                IntegerLiteral
+                  value: 1
+            AssignmentStatement
+              target:
+                ModifiablePrimaryNode
+                  accessors:
+                    IndexAccess
+                      index:
+                        IntegerLiteral
+                          value: 1
+                    IndexAccess
+                      index:
+                        IntegerLiteral
+                          value: 3
+                  base: "step"
+              value:
+                IntegerLiteral
+                  value: 1
+            AssignmentStatement
+              target:
+                ModifiablePrimaryNode
+                  accessors:
+                    IndexAccess
+                      index:
+                        IntegerLiteral
+                          value: 2
+                    IndexAccess
+                      index:
+                        IntegerLiteral
+                          value: 1
+                  base: "step"
+              value:
+                IntegerLiteral
+                  value: 1
+            AssignmentStatement
+              target:
+                ModifiablePrimaryNode
+                  accessors:
+                    IndexAccess
+                      index:
+                        IntegerLiteral
+                          value: 3
+                    IndexAccess
+                      index:
+                        IntegerLiteral
+                          value: 2
+                  base: "step"
+              value:
+                IntegerLiteral
+                  value: 1
+            VariableDeclaration
+              initializer:
+                RoutineCallExpression
+                  args:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "step"
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "n"
+                  name: "power"
+              name: "p"
+              type: null
+            PrintStatement
+              args:
+                ModifiablePrimaryNode
+                  accessors:
+                    IndexAccess
+                      index:
+                        IntegerLiteral
+                          value: 3
+                    IndexAccess
+                      index:
+                        IntegerLiteral
+                          value: 3
+                  base: "p"
+      name: "tribonacci"
+      parameters:
+        Parameter
+          name: "n"
+          type:
+            PrimitiveTypeNode
+              kind: INTEGER
+      returnType: null

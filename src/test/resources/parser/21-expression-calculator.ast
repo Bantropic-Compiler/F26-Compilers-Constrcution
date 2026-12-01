@@ -1,0 +1,1175 @@
+Program
+  declarations:
+    VariableDeclaration
+      initializer:
+        StringLiteral
+          value: ""
+      name: "source"
+      type: null
+    VariableDeclaration
+      initializer:
+        IntegerLiteral
+          value: 1
+      name: "position"
+      type: null
+    VariableDeclaration
+      initializer:
+        BooleanLiteral
+          value: false
+      name: "failed"
+      type: null
+    RoutineDeclaration
+      body: null
+      name: "parseExpression"
+      parameters: []
+      returnType:
+        PrimitiveTypeNode
+          kind: REAL
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer:
+                StringLiteral
+                  value: "0123456789"
+              name: "digits"
+              type: null
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    IfStatement
+                      condition:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors:
+                                IndexAccess
+                                  index:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "i"
+                              base: "digits"
+                          op: EQ
+                          right:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "c"
+                      elseBody: null
+                      thenBody:
+                        BlockNode
+                          items:
+                            ReturnStatement
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "i"
+                                  op: MINUS
+                                  right:
+                                    IntegerLiteral
+                                      value: 1
+              loopVar: "i"
+              rangeEnd:
+                ModifiablePrimaryNode
+                  accessors:
+                    FieldAccess
+                      name: "size"
+                  base: "digits"
+              rangeStart:
+                IntegerLiteral
+                  value: 1
+              reverse: false
+            ReturnStatement
+              value:
+                UnaryExpression
+                  op: MINUS
+                  operand:
+                    IntegerLiteral
+                      value: 1
+      name: "digitValue"
+      parameters:
+        Parameter
+          name: "c"
+          type:
+            PrimitiveTypeNode
+              kind: CHAR
+      returnType:
+        PrimitiveTypeNode
+          kind: INTEGER
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            ReturnStatement
+              value:
+                BinaryExpression
+                  left:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "position"
+                  op: GT
+                  right:
+                    ModifiablePrimaryNode
+                      accessors:
+                        FieldAccess
+                          name: "size"
+                      base: "source"
+      name: "atEnd"
+      parameters: []
+      returnType:
+        PrimitiveTypeNode
+          kind: BOOLEAN
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            WhileStatement
+              body:
+                BlockNode
+                  items:
+                    IfStatement
+                      condition:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors:
+                                IndexAccess
+                                  index:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "position"
+                              base: "source"
+                          op: NEQ
+                          right:
+                            CharLiteral
+                              codePoint: 32
+                      elseBody: null
+                      thenBody:
+                        BlockNode
+                          items:
+                            BreakStatement
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "position"
+                      value:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "position"
+                          op: PLUS
+                          right:
+                            IntegerLiteral
+                              value: 1
+              condition:
+                BinaryExpression
+                  left:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "position"
+                  op: LE
+                  right:
+                    ModifiablePrimaryNode
+                      accessors:
+                        FieldAccess
+                          name: "size"
+                      base: "source"
+      name: "skipSpaces"
+      parameters: []
+      returnType: null
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            RoutineCallStatement
+              args: []
+              name: "skipSpaces"
+            IfStatement
+              condition:
+                RoutineCallExpression
+                  args: []
+                  name: "atEnd"
+              elseBody: null
+              thenBody:
+                BlockNode
+                  items:
+                    ReturnStatement
+                      value:
+                        BooleanLiteral
+                          value: false
+            ReturnStatement
+              value:
+                BinaryExpression
+                  left:
+                    ModifiablePrimaryNode
+                      accessors:
+                        IndexAccess
+                          index:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "position"
+                      base: "source"
+                  op: EQ
+                  right:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "c"
+      name: "nextIs"
+      parameters:
+        Parameter
+          name: "c"
+          type:
+            PrimitiveTypeNode
+              kind: CHAR
+      returnType:
+        PrimitiveTypeNode
+          kind: BOOLEAN
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer:
+                RealLiteral
+                  value: 0.0
+              name: "whole"
+              type: null
+            VariableDeclaration
+              initializer:
+                IntegerLiteral
+                  value: 0
+              name: "count"
+              type: null
+            WhileStatement
+              body:
+                BlockNode
+                  items:
+                    VariableDeclaration
+                      initializer:
+                        RoutineCallExpression
+                          args:
+                            ModifiablePrimaryNode
+                              accessors:
+                                IndexAccess
+                                  index:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "position"
+                              base: "source"
+                          name: "digitValue"
+                      name: "digit"
+                      type: null
+                    IfStatement
+                      condition:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "digit"
+                          op: LT
+                          right:
+                            IntegerLiteral
+                              value: 0
+                      elseBody: null
+                      thenBody:
+                        BlockNode
+                          items:
+                            BreakStatement
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "whole"
+                      value:
+                        BinaryExpression
+                          left:
+                            BinaryExpression
+                              left:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "whole"
+                              op: STAR
+                              right:
+                                RealLiteral
+                                  value: 10.0
+                          op: PLUS
+                          right:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "digit"
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "count"
+                      value:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "count"
+                          op: PLUS
+                          right:
+                            IntegerLiteral
+                              value: 1
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "position"
+                      value:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "position"
+                          op: PLUS
+                          right:
+                            IntegerLiteral
+                              value: 1
+              condition:
+                BinaryExpression
+                  left:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "position"
+                  op: LE
+                  right:
+                    ModifiablePrimaryNode
+                      accessors:
+                        FieldAccess
+                          name: "size"
+                      base: "source"
+            IfStatement
+              condition:
+                BinaryExpression
+                  left:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "count"
+                  op: EQ
+                  right:
+                    IntegerLiteral
+                      value: 0
+              elseBody: null
+              thenBody:
+                BlockNode
+                  items:
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "failed"
+                      value:
+                        BooleanLiteral
+                          value: true
+                    ReturnStatement
+                      value:
+                        RealLiteral
+                          value: 0.0
+            IfStatement
+              condition:
+                BinaryExpression
+                  left:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "position"
+                  op: LE
+                  right:
+                    ModifiablePrimaryNode
+                      accessors:
+                        FieldAccess
+                          name: "size"
+                      base: "source"
+              elseBody: null
+              thenBody:
+                BlockNode
+                  items:
+                    IfStatement
+                      condition:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors:
+                                IndexAccess
+                                  index:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "position"
+                              base: "source"
+                          op: EQ
+                          right:
+                            CharLiteral
+                              codePoint: 46
+                      elseBody: null
+                      thenBody:
+                        BlockNode
+                          items:
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "position"
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "position"
+                                  op: PLUS
+                                  right:
+                                    IntegerLiteral
+                                      value: 1
+                            VariableDeclaration
+                              initializer:
+                                RealLiteral
+                                  value: 0.0
+                              name: "fraction"
+                              type: null
+                            VariableDeclaration
+                              initializer:
+                                RealLiteral
+                                  value: 1.0
+                              name: "scale"
+                              type: null
+                            VariableDeclaration
+                              initializer:
+                                IntegerLiteral
+                                  value: 0
+                              name: "fractionDigits"
+                              type: null
+                            WhileStatement
+                              body:
+                                BlockNode
+                                  items:
+                                    VariableDeclaration
+                                      initializer:
+                                        RoutineCallExpression
+                                          args:
+                                            ModifiablePrimaryNode
+                                              accessors:
+                                                IndexAccess
+                                                  index:
+                                                    ModifiablePrimaryNode
+                                                      accessors: []
+                                                      base: "position"
+                                              base: "source"
+                                          name: "digitValue"
+                                      name: "digit"
+                                      type: null
+                                    IfStatement
+                                      condition:
+                                        BinaryExpression
+                                          left:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "digit"
+                                          op: LT
+                                          right:
+                                            IntegerLiteral
+                                              value: 0
+                                      elseBody: null
+                                      thenBody:
+                                        BlockNode
+                                          items:
+                                            BreakStatement
+                                    AssignmentStatement
+                                      target:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "fraction"
+                                      value:
+                                        BinaryExpression
+                                          left:
+                                            BinaryExpression
+                                              left:
+                                                ModifiablePrimaryNode
+                                                  accessors: []
+                                                  base: "fraction"
+                                              op: STAR
+                                              right:
+                                                RealLiteral
+                                                  value: 10.0
+                                          op: PLUS
+                                          right:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "digit"
+                                    AssignmentStatement
+                                      target:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "scale"
+                                      value:
+                                        BinaryExpression
+                                          left:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "scale"
+                                          op: STAR
+                                          right:
+                                            RealLiteral
+                                              value: 10.0
+                                    AssignmentStatement
+                                      target:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "fractionDigits"
+                                      value:
+                                        BinaryExpression
+                                          left:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "fractionDigits"
+                                          op: PLUS
+                                          right:
+                                            IntegerLiteral
+                                              value: 1
+                                    AssignmentStatement
+                                      target:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "position"
+                                      value:
+                                        BinaryExpression
+                                          left:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "position"
+                                          op: PLUS
+                                          right:
+                                            IntegerLiteral
+                                              value: 1
+                              condition:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "position"
+                                  op: LE
+                                  right:
+                                    ModifiablePrimaryNode
+                                      accessors:
+                                        FieldAccess
+                                          name: "size"
+                                      base: "source"
+                            IfStatement
+                              condition:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "fractionDigits"
+                                  op: EQ
+                                  right:
+                                    IntegerLiteral
+                                      value: 0
+                              elseBody: null
+                              thenBody:
+                                BlockNode
+                                  items:
+                                    AssignmentStatement
+                                      target:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "failed"
+                                      value:
+                                        BooleanLiteral
+                                          value: true
+                            ReturnStatement
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "whole"
+                                  op: PLUS
+                                  right:
+                                    BinaryExpression
+                                      left:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "fraction"
+                                      op: SLASH
+                                      right:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "scale"
+            ReturnStatement
+              value:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "whole"
+      name: "parseNumber"
+      parameters: []
+      returnType:
+        PrimitiveTypeNode
+          kind: REAL
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            IfStatement
+              condition:
+                RoutineCallExpression
+                  args:
+                    CharLiteral
+                      codePoint: 40
+                  name: "nextIs"
+              elseBody: null
+              thenBody:
+                BlockNode
+                  items:
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "position"
+                      value:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "position"
+                          op: PLUS
+                          right:
+                            IntegerLiteral
+                              value: 1
+                    VariableDeclaration
+                      initializer:
+                        RoutineCallExpression
+                          args: []
+                          name: "parseExpression"
+                      name: "inner"
+                      type: null
+                    IfStatement
+                      condition:
+                        RoutineCallExpression
+                          args:
+                            CharLiteral
+                              codePoint: 41
+                          name: "nextIs"
+                      elseBody:
+                        BlockNode
+                          items:
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "failed"
+                              value:
+                                BooleanLiteral
+                                  value: true
+                      thenBody:
+                        BlockNode
+                          items:
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "position"
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "position"
+                                  op: PLUS
+                                  right:
+                                    IntegerLiteral
+                                      value: 1
+                    ReturnStatement
+                      value:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "inner"
+            IfStatement
+              condition:
+                RoutineCallExpression
+                  args:
+                    CharLiteral
+                      codePoint: 45
+                  name: "nextIs"
+              elseBody: null
+              thenBody:
+                BlockNode
+                  items:
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "position"
+                      value:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "position"
+                          op: PLUS
+                          right:
+                            IntegerLiteral
+                              value: 1
+                    ReturnStatement
+                      value:
+                        BinaryExpression
+                          left:
+                            RealLiteral
+                              value: 0.0
+                          op: MINUS
+                          right:
+                            RoutineCallExpression
+                              args: []
+                              name: "parseFactor"
+            RoutineCallStatement
+              args: []
+              name: "skipSpaces"
+            ReturnStatement
+              value:
+                RoutineCallExpression
+                  args: []
+                  name: "parseNumber"
+      name: "parseFactor"
+      parameters: []
+      returnType:
+        PrimitiveTypeNode
+          kind: REAL
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer:
+                RoutineCallExpression
+                  args: []
+                  name: "parseFactor"
+              name: "value"
+              type: null
+            WhileStatement
+              body:
+                BlockNode
+                  items:
+                    IfStatement
+                      condition:
+                        RoutineCallExpression
+                          args:
+                            CharLiteral
+                              codePoint: 42
+                          name: "nextIs"
+                      elseBody:
+                        BlockNode
+                          items:
+                            IfStatement
+                              condition:
+                                RoutineCallExpression
+                                  args:
+                                    CharLiteral
+                                      codePoint: 47
+                                  name: "nextIs"
+                              elseBody:
+                                BlockNode
+                                  items:
+                                    BreakStatement
+                              thenBody:
+                                BlockNode
+                                  items:
+                                    AssignmentStatement
+                                      target:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "position"
+                                      value:
+                                        BinaryExpression
+                                          left:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "position"
+                                          op: PLUS
+                                          right:
+                                            IntegerLiteral
+                                              value: 1
+                                    VariableDeclaration
+                                      initializer:
+                                        RoutineCallExpression
+                                          args: []
+                                          name: "parseFactor"
+                                      name: "divisor"
+                                      type: null
+                                    IfStatement
+                                      condition:
+                                        BinaryExpression
+                                          left:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "divisor"
+                                          op: EQ
+                                          right:
+                                            RealLiteral
+                                              value: 0.0
+                                      elseBody:
+                                        BlockNode
+                                          items:
+                                            AssignmentStatement
+                                              target:
+                                                ModifiablePrimaryNode
+                                                  accessors: []
+                                                  base: "value"
+                                              value:
+                                                BinaryExpression
+                                                  left:
+                                                    ModifiablePrimaryNode
+                                                      accessors: []
+                                                      base: "value"
+                                                  op: SLASH
+                                                  right:
+                                                    ModifiablePrimaryNode
+                                                      accessors: []
+                                                      base: "divisor"
+                                      thenBody:
+                                        BlockNode
+                                          items:
+                                            AssignmentStatement
+                                              target:
+                                                ModifiablePrimaryNode
+                                                  accessors: []
+                                                  base: "failed"
+                                              value:
+                                                BooleanLiteral
+                                                  value: true
+                      thenBody:
+                        BlockNode
+                          items:
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "position"
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "position"
+                                  op: PLUS
+                                  right:
+                                    IntegerLiteral
+                                      value: 1
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "value"
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "value"
+                                  op: STAR
+                                  right:
+                                    RoutineCallExpression
+                                      args: []
+                                      name: "parseFactor"
+              condition:
+                UnaryExpression
+                  op: NOT
+                  operand:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "failed"
+            ReturnStatement
+              value:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "value"
+      name: "parseTerm"
+      parameters: []
+      returnType:
+        PrimitiveTypeNode
+          kind: REAL
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer:
+                RoutineCallExpression
+                  args: []
+                  name: "parseTerm"
+              name: "value"
+              type: null
+            WhileStatement
+              body:
+                BlockNode
+                  items:
+                    IfStatement
+                      condition:
+                        RoutineCallExpression
+                          args:
+                            CharLiteral
+                              codePoint: 43
+                          name: "nextIs"
+                      elseBody:
+                        BlockNode
+                          items:
+                            IfStatement
+                              condition:
+                                RoutineCallExpression
+                                  args:
+                                    CharLiteral
+                                      codePoint: 45
+                                  name: "nextIs"
+                              elseBody:
+                                BlockNode
+                                  items:
+                                    BreakStatement
+                              thenBody:
+                                BlockNode
+                                  items:
+                                    AssignmentStatement
+                                      target:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "position"
+                                      value:
+                                        BinaryExpression
+                                          left:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "position"
+                                          op: PLUS
+                                          right:
+                                            IntegerLiteral
+                                              value: 1
+                                    AssignmentStatement
+                                      target:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "value"
+                                      value:
+                                        BinaryExpression
+                                          left:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "value"
+                                          op: MINUS
+                                          right:
+                                            RoutineCallExpression
+                                              args: []
+                                              name: "parseTerm"
+                      thenBody:
+                        BlockNode
+                          items:
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "position"
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "position"
+                                  op: PLUS
+                                  right:
+                                    IntegerLiteral
+                                      value: 1
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "value"
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "value"
+                                  op: PLUS
+                                  right:
+                                    RoutineCallExpression
+                                      args: []
+                                      name: "parseTerm"
+              condition:
+                UnaryExpression
+                  op: NOT
+                  operand:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "failed"
+            ReturnStatement
+              value:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "value"
+      name: "parseExpression"
+      parameters: []
+      returnType:
+        PrimitiveTypeNode
+          kind: REAL
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            AssignmentStatement
+              target:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "source"
+              value:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "text"
+            AssignmentStatement
+              target:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "position"
+              value:
+                IntegerLiteral
+                  value: 1
+            AssignmentStatement
+              target:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "failed"
+              value:
+                BooleanLiteral
+                  value: false
+            VariableDeclaration
+              initializer:
+                RoutineCallExpression
+                  args: []
+                  name: "parseExpression"
+              name: "value"
+              type: null
+            RoutineCallStatement
+              args: []
+              name: "skipSpaces"
+            IfStatement
+              condition:
+                UnaryExpression
+                  op: NOT
+                  operand:
+                    RoutineCallExpression
+                      args: []
+                      name: "atEnd"
+              elseBody: null
+              thenBody:
+                BlockNode
+                  items:
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "failed"
+                      value:
+                        BooleanLiteral
+                          value: true
+            ReturnStatement
+              value:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "value"
+      name: "evaluate"
+      parameters:
+        Parameter
+          name: "text"
+          type:
+            StringTypeNode
+      returnType:
+        PrimitiveTypeNode
+          kind: REAL
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer:
+                RoutineCallExpression
+                  args:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "text"
+                  name: "evaluate"
+              name: "value"
+              type: null
+            IfStatement
+              condition:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "failed"
+              elseBody:
+                BlockNode
+                  items:
+                    PrintStatement
+                      args:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "value"
+              thenBody:
+                BlockNode
+                  items:
+                    PrintStatement
+                      args:
+                        StringLiteral
+                          value: "error"
+      name: "calc"
+      parameters:
+        Parameter
+          name: "text"
+          type:
+            StringTypeNode
+      returnType: null
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            RoutineCallStatement
+              args:
+                StringLiteral
+                  value: "1 + 2 * 3"
+              name: "calc"
+            RoutineCallStatement
+              args:
+                StringLiteral
+                  value: "(1 + 2.5) * 3"
+              name: "calc"
+            RoutineCallStatement
+              args:
+                StringLiteral
+                  value: "2 * (3.25 + 4) * 5 - 6 / 4"
+              name: "calc"
+            RoutineCallStatement
+              args:
+                StringLiteral
+                  value: "-(4.5 - 10) / 2"
+              name: "calc"
+            RoutineCallStatement
+              args:
+                StringLiteral
+                  value: "0.1 + 0.2"
+              name: "calc"
+            RoutineCallStatement
+              args:
+                StringLiteral
+                  value: "10 / (5 - 5)"
+              name: "calc"
+            RoutineCallStatement
+              args:
+                StringLiteral
+                  value: "3. + 1"
+              name: "calc"
+            RoutineCallStatement
+              args:
+                StringLiteral
+                  value: "2 +"
+              name: "calc"
+      name: "demo"
+      parameters: []
+      returnType: null

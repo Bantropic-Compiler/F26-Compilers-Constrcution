@@ -336,7 +336,7 @@ public final class CodeGenerator {
             code.emit("ldc " + (int) n.value);
         } else if (expression instanceof RealLiteral n) {
             // push the double literal
-            code.emit("ldc2_w " + n.value);
+            code.emit("ldc2_w " + n.value + "d");
         } else if (expression instanceof BooleanLiteral b) {
             // push 1 for true or 0 for false
             code.emit(b.value ? "iconst_1" : "iconst_0");
