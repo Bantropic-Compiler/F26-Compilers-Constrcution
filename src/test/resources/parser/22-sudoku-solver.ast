@@ -1,0 +1,1225 @@
+Program
+  declarations:
+    TypeDeclaration
+      name: "Board"
+      type:
+        ArrayTypeNode
+          elementType:
+            ArrayTypeNode
+              elementType:
+                PrimitiveTypeNode
+                  kind: INTEGER
+              sizeExpr:
+                IntegerLiteral
+                  value: 9
+          sizeExpr:
+            IntegerLiteral
+              value: 9
+    VariableDeclaration
+      initializer: null
+      name: "board"
+      type:
+        TypeReferenceNode
+          name: "Board"
+    VariableDeclaration
+      initializer:
+        IntegerLiteral
+          value: 0
+      name: "steps"
+      type: null
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer:
+                StringLiteral
+                  value: "0123456789"
+              name: "digits"
+              type: null
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    IfStatement
+                      condition:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors:
+                                IndexAccess
+                                  index:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "i"
+                              base: "digits"
+                          op: EQ
+                          right:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "c"
+                      elseBody: null
+                      thenBody:
+                        BlockNode
+                          items:
+                            ReturnStatement
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "i"
+                                  op: MINUS
+                                  right:
+                                    IntegerLiteral
+                                      value: 1
+              loopVar: "i"
+              rangeEnd:
+                ModifiablePrimaryNode
+                  accessors:
+                    FieldAccess
+                      name: "size"
+                  base: "digits"
+              rangeStart:
+                IntegerLiteral
+                  value: 1
+              reverse: false
+            ReturnStatement
+              value:
+                IntegerLiteral
+                  value: 0
+      name: "digitValue"
+      parameters:
+        Parameter
+          name: "c"
+          type:
+            PrimitiveTypeNode
+              kind: CHAR
+      returnType:
+        PrimitiveTypeNode
+          kind: INTEGER
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer:
+                IntegerLiteral
+                  value: 0
+              name: "col"
+              type: null
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    VariableDeclaration
+                      initializer:
+                        ModifiablePrimaryNode
+                          accessors:
+                            IndexAccess
+                              index:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "i"
+                          base: "text"
+                      name: "c"
+                      type: null
+                    IfStatement
+                      condition:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "c"
+                          op: EQ
+                          right:
+                            CharLiteral
+                              codePoint: 46
+                      elseBody:
+                        BlockNode
+                          items:
+                            IfStatement
+                              condition:
+                                BinaryExpression
+                                  left:
+                                    BinaryExpression
+                                      left:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "c"
+                                      op: NEQ
+                                      right:
+                                        CharLiteral
+                                          codePoint: 32
+                                  op: AND
+                                  right:
+                                    BinaryExpression
+                                      left:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "c"
+                                      op: NEQ
+                                      right:
+                                        CharLiteral
+                                          codePoint: 124
+                              elseBody: null
+                              thenBody:
+                                BlockNode
+                                  items:
+                                    AssignmentStatement
+                                      target:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "col"
+                                      value:
+                                        BinaryExpression
+                                          left:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "col"
+                                          op: PLUS
+                                          right:
+                                            IntegerLiteral
+                                              value: 1
+                                    AssignmentStatement
+                                      target:
+                                        ModifiablePrimaryNode
+                                          accessors:
+                                            IndexAccess
+                                              index:
+                                                ModifiablePrimaryNode
+                                                  accessors: []
+                                                  base: "row"
+                                            IndexAccess
+                                              index:
+                                                ModifiablePrimaryNode
+                                                  accessors: []
+                                                  base: "col"
+                                          base: "board"
+                                      value:
+                                        RoutineCallExpression
+                                          args:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "c"
+                                          name: "digitValue"
+                      thenBody:
+                        BlockNode
+                          items:
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "col"
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "col"
+                                  op: PLUS
+                                  right:
+                                    IntegerLiteral
+                                      value: 1
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors:
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "row"
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "col"
+                                  base: "board"
+                              value:
+                                IntegerLiteral
+                                  value: 0
+              loopVar: "i"
+              rangeEnd:
+                ModifiablePrimaryNode
+                  accessors:
+                    FieldAccess
+                      name: "size"
+                  base: "text"
+              rangeStart:
+                IntegerLiteral
+                  value: 1
+              reverse: false
+      name: "setRow"
+      parameters:
+        Parameter
+          name: "row"
+          type:
+            PrimitiveTypeNode
+              kind: INTEGER
+        Parameter
+          name: "text"
+          type:
+            StringTypeNode
+      returnType: null
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 1
+                StringLiteral
+                  value: "5 3 . | . 7 . | . . ."
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 2
+                StringLiteral
+                  value: "6 . . | 1 9 5 | . . ."
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 3
+                StringLiteral
+                  value: ". 9 8 | . . . | . 6 ."
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 4
+                StringLiteral
+                  value: "8 . . | . 6 . | . . 3"
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 5
+                StringLiteral
+                  value: "4 . . | 8 . 3 | . . 1"
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 6
+                StringLiteral
+                  value: "7 . . | . 2 . | . . 6"
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 7
+                StringLiteral
+                  value: ". 6 . | . . . | 2 8 ."
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 8
+                StringLiteral
+                  value: ". . . | 4 1 9 | . . 5"
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 9
+                StringLiteral
+                  value: ". . . | . 8 . | . 7 9"
+              name: "setRow"
+      name: "loadPuzzle"
+      parameters: []
+      returnType: null
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 1
+                StringLiteral
+                  value: "8 . . | . . . | . . ."
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 2
+                StringLiteral
+                  value: ". . 3 | 6 . . | . . ."
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 3
+                StringLiteral
+                  value: ". 7 . | . 9 . | 2 . ."
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 4
+                StringLiteral
+                  value: ". 5 . | . . 7 | . . ."
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 5
+                StringLiteral
+                  value: ". . . | . 4 5 | 7 . ."
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 6
+                StringLiteral
+                  value: ". . . | 1 . . | . 3 ."
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 7
+                StringLiteral
+                  value: ". . 1 | . . . | . 6 8"
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 8
+                StringLiteral
+                  value: ". . 8 | 5 . . | . 1 ."
+              name: "setRow"
+            RoutineCallStatement
+              args:
+                IntegerLiteral
+                  value: 9
+                StringLiteral
+                  value: ". 9 . | . . . | 4 . ."
+              name: "setRow"
+      name: "loadHardPuzzle"
+      parameters: []
+      returnType: null
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    IfStatement
+                      condition:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors:
+                                IndexAccess
+                                  index:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "row"
+                                IndexAccess
+                                  index:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "i"
+                              base: "board"
+                          op: EQ
+                          right:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "digit"
+                      elseBody: null
+                      thenBody:
+                        BlockNode
+                          items:
+                            ReturnStatement
+                              value:
+                                BooleanLiteral
+                                  value: false
+                    IfStatement
+                      condition:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors:
+                                IndexAccess
+                                  index:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "i"
+                                IndexAccess
+                                  index:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "col"
+                              base: "board"
+                          op: EQ
+                          right:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "digit"
+                      elseBody: null
+                      thenBody:
+                        BlockNode
+                          items:
+                            ReturnStatement
+                              value:
+                                BooleanLiteral
+                                  value: false
+              loopVar: "i"
+              rangeEnd:
+                IntegerLiteral
+                  value: 9
+              rangeStart:
+                IntegerLiteral
+                  value: 1
+              reverse: false
+            VariableDeclaration
+              initializer:
+                BinaryExpression
+                  left:
+                    BinaryExpression
+                      left:
+                        BinaryExpression
+                          left:
+                            BinaryExpression
+                              left:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "row"
+                              op: MINUS
+                              right:
+                                IntegerLiteral
+                                  value: 1
+                          op: SLASH
+                          right:
+                            IntegerLiteral
+                              value: 3
+                      op: STAR
+                      right:
+                        IntegerLiteral
+                          value: 3
+                  op: PLUS
+                  right:
+                    IntegerLiteral
+                      value: 1
+              name: "startRow"
+              type: null
+            VariableDeclaration
+              initializer:
+                BinaryExpression
+                  left:
+                    BinaryExpression
+                      left:
+                        BinaryExpression
+                          left:
+                            BinaryExpression
+                              left:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "col"
+                              op: MINUS
+                              right:
+                                IntegerLiteral
+                                  value: 1
+                          op: SLASH
+                          right:
+                            IntegerLiteral
+                              value: 3
+                      op: STAR
+                      right:
+                        IntegerLiteral
+                          value: 3
+                  op: PLUS
+                  right:
+                    IntegerLiteral
+                      value: 1
+              name: "startCol"
+              type: null
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    ForStatement
+                      body:
+                        BlockNode
+                          items:
+                            IfStatement
+                              condition:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors:
+                                        IndexAccess
+                                          index:
+                                            BinaryExpression
+                                              left:
+                                                ModifiablePrimaryNode
+                                                  accessors: []
+                                                  base: "startRow"
+                                              op: PLUS
+                                              right:
+                                                ModifiablePrimaryNode
+                                                  accessors: []
+                                                  base: "i"
+                                        IndexAccess
+                                          index:
+                                            BinaryExpression
+                                              left:
+                                                ModifiablePrimaryNode
+                                                  accessors: []
+                                                  base: "startCol"
+                                              op: PLUS
+                                              right:
+                                                ModifiablePrimaryNode
+                                                  accessors: []
+                                                  base: "j"
+                                      base: "board"
+                                  op: EQ
+                                  right:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "digit"
+                              elseBody: null
+                              thenBody:
+                                BlockNode
+                                  items:
+                                    ReturnStatement
+                                      value:
+                                        BooleanLiteral
+                                          value: false
+                      loopVar: "j"
+                      rangeEnd:
+                        IntegerLiteral
+                          value: 2
+                      rangeStart:
+                        IntegerLiteral
+                          value: 0
+                      reverse: false
+              loopVar: "i"
+              rangeEnd:
+                IntegerLiteral
+                  value: 2
+              rangeStart:
+                IntegerLiteral
+                  value: 0
+              reverse: false
+            ReturnStatement
+              value:
+                BooleanLiteral
+                  value: true
+      name: "canPlace"
+      parameters:
+        Parameter
+          name: "row"
+          type:
+            PrimitiveTypeNode
+              kind: INTEGER
+        Parameter
+          name: "col"
+          type:
+            PrimitiveTypeNode
+              kind: INTEGER
+        Parameter
+          name: "digit"
+          type:
+            PrimitiveTypeNode
+              kind: INTEGER
+      returnType:
+        PrimitiveTypeNode
+          kind: BOOLEAN
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            AssignmentStatement
+              target:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "steps"
+              value:
+                BinaryExpression
+                  left:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "steps"
+                  op: PLUS
+                  right:
+                    IntegerLiteral
+                      value: 1
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    ForStatement
+                      body:
+                        BlockNode
+                          items:
+                            IfStatement
+                              condition:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors:
+                                        IndexAccess
+                                          index:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "row"
+                                        IndexAccess
+                                          index:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "col"
+                                      base: "board"
+                                  op: EQ
+                                  right:
+                                    IntegerLiteral
+                                      value: 0
+                              elseBody: null
+                              thenBody:
+                                BlockNode
+                                  items:
+                                    ForStatement
+                                      body:
+                                        BlockNode
+                                          items:
+                                            IfStatement
+                                              condition:
+                                                RoutineCallExpression
+                                                  args:
+                                                    ModifiablePrimaryNode
+                                                      accessors: []
+                                                      base: "row"
+                                                    ModifiablePrimaryNode
+                                                      accessors: []
+                                                      base: "col"
+                                                    ModifiablePrimaryNode
+                                                      accessors: []
+                                                      base: "digit"
+                                                  name: "canPlace"
+                                              elseBody: null
+                                              thenBody:
+                                                BlockNode
+                                                  items:
+                                                    AssignmentStatement
+                                                      target:
+                                                        ModifiablePrimaryNode
+                                                          accessors:
+                                                            IndexAccess
+                                                              index:
+                                                                ModifiablePrimaryNode
+                                                                  accessors: []
+                                                                  base: "row"
+                                                            IndexAccess
+                                                              index:
+                                                                ModifiablePrimaryNode
+                                                                  accessors: []
+                                                                  base: "col"
+                                                          base: "board"
+                                                      value:
+                                                        ModifiablePrimaryNode
+                                                          accessors: []
+                                                          base: "digit"
+                                                    IfStatement
+                                                      condition:
+                                                        RoutineCallExpression
+                                                          args: []
+                                                          name: "solve"
+                                                      elseBody: null
+                                                      thenBody:
+                                                        BlockNode
+                                                          items:
+                                                            ReturnStatement
+                                                              value:
+                                                                BooleanLiteral
+                                                                  value: true
+                                                    AssignmentStatement
+                                                      target:
+                                                        ModifiablePrimaryNode
+                                                          accessors:
+                                                            IndexAccess
+                                                              index:
+                                                                ModifiablePrimaryNode
+                                                                  accessors: []
+                                                                  base: "row"
+                                                            IndexAccess
+                                                              index:
+                                                                ModifiablePrimaryNode
+                                                                  accessors: []
+                                                                  base: "col"
+                                                          base: "board"
+                                                      value:
+                                                        IntegerLiteral
+                                                          value: 0
+                                      loopVar: "digit"
+                                      rangeEnd:
+                                        IntegerLiteral
+                                          value: 9
+                                      rangeStart:
+                                        IntegerLiteral
+                                          value: 1
+                                      reverse: false
+                                    ReturnStatement
+                                      value:
+                                        BooleanLiteral
+                                          value: false
+                      loopVar: "col"
+                      rangeEnd:
+                        IntegerLiteral
+                          value: 9
+                      rangeStart:
+                        IntegerLiteral
+                          value: 1
+                      reverse: false
+              loopVar: "row"
+              rangeEnd:
+                IntegerLiteral
+                  value: 9
+              rangeStart:
+                IntegerLiteral
+                  value: 1
+              reverse: false
+            ReturnStatement
+              value:
+                BooleanLiteral
+                  value: true
+      name: "solve"
+      parameters: []
+      returnType:
+        PrimitiveTypeNode
+          kind: BOOLEAN
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    ForStatement
+                      body:
+                        BlockNode
+                          items:
+                            VariableDeclaration
+                              initializer:
+                                ModifiablePrimaryNode
+                                  accessors:
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "row"
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "col"
+                                  base: "board"
+                              name: "digit"
+                              type: null
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors:
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "row"
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "col"
+                                  base: "board"
+                              value:
+                                IntegerLiteral
+                                  value: 0
+                            VariableDeclaration
+                              initializer:
+                                BinaryExpression
+                                  left:
+                                    BinaryExpression
+                                      left:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "digit"
+                                      op: GT
+                                      right:
+                                        IntegerLiteral
+                                          value: 0
+                                  op: AND
+                                  right:
+                                    RoutineCallExpression
+                                      args:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "row"
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "col"
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "digit"
+                                      name: "canPlace"
+                              name: "ok"
+                              type: null
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors:
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "row"
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "col"
+                                  base: "board"
+                              value:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "digit"
+                            IfStatement
+                              condition:
+                                UnaryExpression
+                                  op: NOT
+                                  operand:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "ok"
+                              elseBody: null
+                              thenBody:
+                                BlockNode
+                                  items:
+                                    ReturnStatement
+                                      value:
+                                        BooleanLiteral
+                                          value: false
+                      loopVar: "col"
+                      rangeEnd:
+                        IntegerLiteral
+                          value: 9
+                      rangeStart:
+                        IntegerLiteral
+                          value: 1
+                      reverse: false
+              loopVar: "row"
+              rangeEnd:
+                IntegerLiteral
+                  value: 9
+              rangeStart:
+                IntegerLiteral
+                  value: 1
+              reverse: false
+            ReturnStatement
+              value:
+                BooleanLiteral
+                  value: true
+      name: "isValidSolution"
+      parameters: []
+      returnType:
+        PrimitiveTypeNode
+          kind: BOOLEAN
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer:
+                StringLiteral
+                  value: "0123456789"
+              name: "digits"
+              type: null
+            VariableDeclaration
+              initializer:
+                StringLiteral
+                  value: ""
+              name: "text"
+              type: null
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "text"
+                      value:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "text"
+                          op: PLUS
+                          right:
+                            ModifiablePrimaryNode
+                              accessors:
+                                IndexAccess
+                                  index:
+                                    BinaryExpression
+                                      left:
+                                        ModifiablePrimaryNode
+                                          accessors:
+                                            IndexAccess
+                                              index:
+                                                ModifiablePrimaryNode
+                                                  accessors: []
+                                                  base: "row"
+                                            IndexAccess
+                                              index:
+                                                ModifiablePrimaryNode
+                                                  accessors: []
+                                                  base: "col"
+                                          base: "board"
+                                      op: PLUS
+                                      right:
+                                        IntegerLiteral
+                                          value: 1
+                              base: "digits"
+                    IfStatement
+                      condition:
+                        BinaryExpression
+                          left:
+                            BinaryExpression
+                              left:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "col"
+                                  op: PERCENT
+                                  right:
+                                    IntegerLiteral
+                                      value: 3
+                              op: EQ
+                              right:
+                                IntegerLiteral
+                                  value: 0
+                          op: AND
+                          right:
+                            BinaryExpression
+                              left:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "col"
+                              op: LT
+                              right:
+                                IntegerLiteral
+                                  value: 9
+                      elseBody:
+                        BlockNode
+                          items:
+                            IfStatement
+                              condition:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "col"
+                                  op: LT
+                                  right:
+                                    IntegerLiteral
+                                      value: 9
+                              elseBody: null
+                              thenBody:
+                                BlockNode
+                                  items:
+                                    AssignmentStatement
+                                      target:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "text"
+                                      value:
+                                        BinaryExpression
+                                          left:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "text"
+                                          op: PLUS
+                                          right:
+                                            StringLiteral
+                                              value: " "
+                      thenBody:
+                        BlockNode
+                          items:
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "text"
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "text"
+                                  op: PLUS
+                                  right:
+                                    StringLiteral
+                                      value: " | "
+              loopVar: "col"
+              rangeEnd:
+                IntegerLiteral
+                  value: 9
+              rangeStart:
+                IntegerLiteral
+                  value: 1
+              reverse: false
+            ReturnStatement
+              value:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "text"
+      name: "rowText"
+      parameters:
+        Parameter
+          name: "row"
+          type:
+            PrimitiveTypeNode
+              kind: INTEGER
+      returnType:
+        StringTypeNode
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    PrintStatement
+                      args:
+                        RoutineCallExpression
+                          args:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "row"
+                          name: "rowText"
+                    IfStatement
+                      condition:
+                        BinaryExpression
+                          left:
+                            BinaryExpression
+                              left:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "row"
+                                  op: PERCENT
+                                  right:
+                                    IntegerLiteral
+                                      value: 3
+                              op: EQ
+                              right:
+                                IntegerLiteral
+                                  value: 0
+                          op: AND
+                          right:
+                            BinaryExpression
+                              left:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "row"
+                              op: LT
+                              right:
+                                IntegerLiteral
+                                  value: 9
+                      elseBody: null
+                      thenBody:
+                        BlockNode
+                          items:
+                            PrintStatement
+                              args:
+                                StringLiteral
+                                  value: "------+-------+------"
+              loopVar: "row"
+              rangeEnd:
+                IntegerLiteral
+                  value: 9
+              rangeStart:
+                IntegerLiteral
+                  value: 1
+              reverse: false
+      name: "printBoard"
+      parameters: []
+      returnType: null
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            AssignmentStatement
+              target:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "steps"
+              value:
+                IntegerLiteral
+                  value: 0
+            IfStatement
+              condition:
+                RoutineCallExpression
+                  args: []
+                  name: "solve"
+              elseBody:
+                BlockNode
+                  items:
+                    PrintStatement
+                      args:
+                        StringLiteral
+                          value: "no solution"
+              thenBody:
+                BlockNode
+                  items:
+                    RoutineCallStatement
+                      args: []
+                      name: "printBoard"
+                    PrintStatement
+                      args:
+                        RoutineCallExpression
+                          args: []
+                          name: "isValidSolution"
+                    PrintStatement
+                      args:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "steps"
+      name: "solveAndPrint"
+      parameters: []
+      returnType: null
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            RoutineCallStatement
+              args: []
+              name: "loadPuzzle"
+            RoutineCallStatement
+              args: []
+              name: "solveAndPrint"
+      name: "sudoku"
+      parameters: []
+      returnType: null
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            RoutineCallStatement
+              args: []
+              name: "loadHardPuzzle"
+            RoutineCallStatement
+              args: []
+              name: "solveAndPrint"
+      name: "sudokuHard"
+      parameters: []
+      returnType: null

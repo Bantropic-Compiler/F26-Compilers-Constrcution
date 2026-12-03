@@ -397,7 +397,7 @@ class CodeGeneratorTest {
                 end
                 """);
         assertTrue(text.contains("""
-                    ldc2_w 2.5
+                    ldc2_w 2.5d
                     invokestatic java/lang/Math/round(D)J
                     l2i
                     istore 1
@@ -484,7 +484,7 @@ class CodeGeneratorTest {
         assertTrue(text.contains("""
                     ldc 3
                     i2d
-                    ldc2_w 2.5
+                    ldc2_w 2.5d
                     invokestatic java/lang/Math/round(D)J
                     l2i
                     iconst_1

@@ -1,0 +1,776 @@
+Program
+  declarations:
+    TypeDeclaration
+      name: "Student"
+      type:
+        RecordTypeNode
+          members:
+            VariableDeclaration
+              initializer: null
+              name: "id"
+              type:
+                PrimitiveTypeNode
+                  kind: INTEGER
+            VariableDeclaration
+              initializer: null
+              name: "score"
+              type:
+                PrimitiveTypeNode
+                  kind: INTEGER
+            VariableDeclaration
+              initializer: null
+              name: "grade"
+              type:
+                PrimitiveTypeNode
+                  kind: CHAR
+    TypeDeclaration
+      name: "Group"
+      type:
+        ArrayTypeNode
+          elementType:
+            TypeReferenceNode
+              name: "Student"
+          sizeExpr:
+            IntegerLiteral
+              value: 8
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            ReturnStatement
+              value:
+                BinaryExpression
+                  left:
+                    BinaryExpression
+                      left:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "seed"
+                          op: STAR
+                          right:
+                            IntegerLiteral
+                              value: 75
+                      op: PLUS
+                      right:
+                        IntegerLiteral
+                          value: 74
+                  op: PERCENT
+                  right:
+                    IntegerLiteral
+                      value: 65537
+      name: "nextRandom"
+      parameters:
+        Parameter
+          name: "seed"
+          type:
+            PrimitiveTypeNode
+              kind: INTEGER
+      returnType:
+        PrimitiveTypeNode
+          kind: INTEGER
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            IfStatement
+              condition:
+                BinaryExpression
+                  left:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "score"
+                  op: GE
+                  right:
+                    IntegerLiteral
+                      value: 90
+              elseBody: null
+              thenBody:
+                BlockNode
+                  items:
+                    ReturnStatement
+                      value:
+                        CharLiteral
+                          codePoint: 65
+            IfStatement
+              condition:
+                BinaryExpression
+                  left:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "score"
+                  op: GE
+                  right:
+                    IntegerLiteral
+                      value: 75
+              elseBody: null
+              thenBody:
+                BlockNode
+                  items:
+                    ReturnStatement
+                      value:
+                        CharLiteral
+                          codePoint: 66
+            IfStatement
+              condition:
+                BinaryExpression
+                  left:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "score"
+                  op: GE
+                  right:
+                    IntegerLiteral
+                      value: 60
+              elseBody: null
+              thenBody:
+                BlockNode
+                  items:
+                    ReturnStatement
+                      value:
+                        CharLiteral
+                          codePoint: 67
+            ReturnStatement
+              value:
+                CharLiteral
+                  codePoint: 70
+      name: "gradeFor"
+      parameters:
+        Parameter
+          name: "score"
+          type:
+            PrimitiveTypeNode
+              kind: INTEGER
+      returnType:
+        PrimitiveTypeNode
+          kind: CHAR
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer: null
+              name: "group"
+              type:
+                TypeReferenceNode
+                  name: "Group"
+            VariableDeclaration
+              initializer:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "seed"
+              name: "state"
+              type: null
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "state"
+                      value:
+                        RoutineCallExpression
+                          args:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "state"
+                          name: "nextRandom"
+                    VariableDeclaration
+                      initializer: null
+                      name: "s"
+                      type:
+                        TypeReferenceNode
+                          name: "Student"
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors:
+                            FieldAccess
+                              name: "id"
+                          base: "s"
+                      value:
+                        BinaryExpression
+                          left:
+                            IntegerLiteral
+                              value: 100
+                          op: PLUS
+                          right:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "i"
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors:
+                            FieldAccess
+                              name: "score"
+                          base: "s"
+                      value:
+                        BinaryExpression
+                          left:
+                            BinaryExpression
+                              left:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "state"
+                              op: PERCENT
+                              right:
+                                IntegerLiteral
+                                  value: 61
+                          op: PLUS
+                          right:
+                            IntegerLiteral
+                              value: 40
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors:
+                            FieldAccess
+                              name: "grade"
+                          base: "s"
+                      value:
+                        RoutineCallExpression
+                          args:
+                            ModifiablePrimaryNode
+                              accessors:
+                                FieldAccess
+                                  name: "score"
+                              base: "s"
+                          name: "gradeFor"
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors:
+                            IndexAccess
+                              index:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "i"
+                          base: "group"
+                      value:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "s"
+              loopVar: "i"
+              rangeEnd:
+                IntegerLiteral
+                  value: 8
+              rangeStart:
+                IntegerLiteral
+                  value: 1
+              reverse: false
+            ReturnStatement
+              value:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "group"
+      name: "makeGroup"
+      parameters:
+        Parameter
+          name: "seed"
+          type:
+            PrimitiveTypeNode
+              kind: INTEGER
+      returnType:
+        TypeReferenceNode
+          name: "Group"
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    VariableDeclaration
+                      initializer:
+                        ModifiablePrimaryNode
+                          accessors:
+                            IndexAccess
+                              index:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "i"
+                          base: "group"
+                      name: "key"
+                      type: null
+                    VariableDeclaration
+                      initializer:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "i"
+                          op: MINUS
+                          right:
+                            IntegerLiteral
+                              value: 1
+                      name: "j"
+                      type: null
+                    WhileStatement
+                      body:
+                        BlockNode
+                          items:
+                            IfStatement
+                              condition:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors:
+                                        IndexAccess
+                                          index:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "j"
+                                        FieldAccess
+                                          name: "score"
+                                      base: "group"
+                                  op: LE
+                                  right:
+                                    ModifiablePrimaryNode
+                                      accessors:
+                                        FieldAccess
+                                          name: "score"
+                                      base: "key"
+                              elseBody: null
+                              thenBody:
+                                BlockNode
+                                  items:
+                                    BreakStatement
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors:
+                                    IndexAccess
+                                      index:
+                                        BinaryExpression
+                                          left:
+                                            ModifiablePrimaryNode
+                                              accessors: []
+                                              base: "j"
+                                          op: PLUS
+                                          right:
+                                            IntegerLiteral
+                                              value: 1
+                                  base: "group"
+                              value:
+                                ModifiablePrimaryNode
+                                  accessors:
+                                    IndexAccess
+                                      index:
+                                        ModifiablePrimaryNode
+                                          accessors: []
+                                          base: "j"
+                                  base: "group"
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "j"
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "j"
+                                  op: MINUS
+                                  right:
+                                    IntegerLiteral
+                                      value: 1
+                      condition:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "j"
+                          op: GE
+                          right:
+                            IntegerLiteral
+                              value: 1
+                    AssignmentStatement
+                      target:
+                        ModifiablePrimaryNode
+                          accessors:
+                            IndexAccess
+                              index:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "j"
+                                  op: PLUS
+                                  right:
+                                    IntegerLiteral
+                                      value: 1
+                          base: "group"
+                      value:
+                        ModifiablePrimaryNode
+                          accessors: []
+                          base: "key"
+              loopVar: "i"
+              rangeEnd:
+                IntegerLiteral
+                  value: 8
+              rangeStart:
+                IntegerLiteral
+                  value: 2
+              reverse: false
+      name: "sortByScore"
+      parameters:
+        Parameter
+          name: "group"
+          type:
+            TypeReferenceNode
+              name: "Group"
+      returnType: null
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer:
+                IntegerLiteral
+                  value: 1
+              name: "low"
+              type: null
+            VariableDeclaration
+              initializer:
+                IntegerLiteral
+                  value: 8
+              name: "high"
+              type: null
+            WhileStatement
+              body:
+                BlockNode
+                  items:
+                    VariableDeclaration
+                      initializer:
+                        BinaryExpression
+                          left:
+                            BinaryExpression
+                              left:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "low"
+                              op: PLUS
+                              right:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "high"
+                          op: SLASH
+                          right:
+                            IntegerLiteral
+                              value: 2
+                      name: "mid"
+                      type: null
+                    IfStatement
+                      condition:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors:
+                                IndexAccess
+                                  index:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "mid"
+                                FieldAccess
+                                  name: "score"
+                              base: "group"
+                          op: EQ
+                          right:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "target"
+                      elseBody: null
+                      thenBody:
+                        BlockNode
+                          items:
+                            ReturnStatement
+                              value:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "mid"
+                    IfStatement
+                      condition:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors:
+                                IndexAccess
+                                  index:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "mid"
+                                FieldAccess
+                                  name: "score"
+                              base: "group"
+                          op: LT
+                          right:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "target"
+                      elseBody:
+                        BlockNode
+                          items:
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "high"
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "mid"
+                                  op: MINUS
+                                  right:
+                                    IntegerLiteral
+                                      value: 1
+                      thenBody:
+                        BlockNode
+                          items:
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "low"
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "mid"
+                                  op: PLUS
+                                  right:
+                                    IntegerLiteral
+                                      value: 1
+              condition:
+                BinaryExpression
+                  left:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "low"
+                  op: LE
+                  right:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "high"
+            ReturnStatement
+              value:
+                IntegerLiteral
+                  value: 0
+      name: "findScore"
+      parameters:
+        Parameter
+          name: "group"
+          type:
+            TypeReferenceNode
+              name: "Group"
+        Parameter
+          name: "target"
+          type:
+            PrimitiveTypeNode
+              kind: INTEGER
+      returnType:
+        PrimitiveTypeNode
+          kind: INTEGER
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer:
+                IntegerLiteral
+                  value: 0
+              name: "count"
+              type: null
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    IfStatement
+                      condition:
+                        BinaryExpression
+                          left:
+                            ModifiablePrimaryNode
+                              accessors:
+                                FieldAccess
+                                  name: "grade"
+                              base: "s"
+                          op: EQ
+                          right:
+                            ModifiablePrimaryNode
+                              accessors: []
+                              base: "grade"
+                      elseBody: null
+                      thenBody:
+                        BlockNode
+                          items:
+                            AssignmentStatement
+                              target:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "count"
+                              value:
+                                BinaryExpression
+                                  left:
+                                    ModifiablePrimaryNode
+                                      accessors: []
+                                      base: "count"
+                                  op: PLUS
+                                  right:
+                                    IntegerLiteral
+                                      value: 1
+              loopVar: "s"
+              rangeEnd: null
+              rangeStart:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "group"
+              reverse: false
+            ReturnStatement
+              value:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "count"
+      name: "countGrade"
+      parameters:
+        Parameter
+          name: "group"
+          type:
+            TypeReferenceNode
+              name: "Group"
+        Parameter
+          name: "grade"
+          type:
+            PrimitiveTypeNode
+              kind: CHAR
+      returnType:
+        PrimitiveTypeNode
+          kind: INTEGER
+    RoutineDeclaration
+      body:
+        BlockNode
+          items:
+            VariableDeclaration
+              initializer:
+                RoutineCallExpression
+                  args:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "seed"
+                  name: "makeGroup"
+              name: "group"
+              type: null
+            RoutineCallStatement
+              args:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "group"
+              name: "sortByScore"
+            ForStatement
+              body:
+                BlockNode
+                  items:
+                    PrintStatement
+                      args:
+                        ModifiablePrimaryNode
+                          accessors:
+                            FieldAccess
+                              name: "id"
+                          base: "s"
+                    PrintStatement
+                      args:
+                        ModifiablePrimaryNode
+                          accessors:
+                            FieldAccess
+                              name: "score"
+                          base: "s"
+                    PrintStatement
+                      args:
+                        ModifiablePrimaryNode
+                          accessors:
+                            FieldAccess
+                              name: "grade"
+                          base: "s"
+              loopVar: "s"
+              rangeEnd: null
+              rangeStart:
+                ModifiablePrimaryNode
+                  accessors: []
+                  base: "group"
+              reverse: false
+            VariableDeclaration
+              initializer:
+                RoutineCallExpression
+                  args:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "group"
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "target"
+                  name: "findScore"
+              name: "position"
+              type: null
+            IfStatement
+              condition:
+                BinaryExpression
+                  left:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "position"
+                  op: EQ
+                  right:
+                    IntegerLiteral
+                      value: 0
+              elseBody:
+                BlockNode
+                  items:
+                    PrintStatement
+                      args:
+                        ModifiablePrimaryNode
+                          accessors:
+                            IndexAccess
+                              index:
+                                ModifiablePrimaryNode
+                                  accessors: []
+                                  base: "position"
+                            FieldAccess
+                              name: "id"
+                          base: "group"
+              thenBody:
+                BlockNode
+                  items:
+                    PrintStatement
+                      args:
+                        StringLiteral
+                          value: "not found"
+            PrintStatement
+              args:
+                RoutineCallExpression
+                  args:
+                    ModifiablePrimaryNode
+                      accessors: []
+                      base: "group"
+                    CharLiteral
+                      codePoint: 65
+                  name: "countGrade"
+      name: "rank"
+      parameters:
+        Parameter
+          name: "seed"
+          type:
+            PrimitiveTypeNode
+              kind: INTEGER
+        Parameter
+          name: "target"
+          type:
+            PrimitiveTypeNode
+              kind: INTEGER
+      returnType: null
